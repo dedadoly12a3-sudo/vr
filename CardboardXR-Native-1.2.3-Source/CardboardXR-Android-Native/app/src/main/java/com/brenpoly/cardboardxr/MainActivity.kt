@@ -99,7 +99,8 @@ class MainActivity : ComponentActivity() {
         }
 
         val share = smallActionButton("مشاركة الشاشة", 0xff1677e8.toInt()) { requestScreenCapture() }
-        val hand = smallActionButton("إيقاف تتبع اليد", 0xff28415e.toInt()) {
+        lateinit var hand: Button
+        hand = smallActionButton("إيقاف تتبع اليد", 0xff28415e.toInt()) {
             handTrackingEnabled = !handTrackingEnabled
             if (fallbackMode) {
                 fallbackPinchGate.reset()
@@ -107,7 +108,7 @@ class MainActivity : ComponentActivity() {
                 fallbackLastY = Float.NaN
                 fallbackController?.handTrackingEnabled = handTrackingEnabled
             } else renderer.setHandTrackingEnabled(handTrackingEnabled)
-            text = if (handTrackingEnabled) "إيقاف تتبع اليد" else "تشغيل تتبع اليد"
+            hand.text = if (handTrackingEnabled) "إيقاف تتبع اليد" else "تشغيل تتبع اليد"
         }
         val stop = smallActionButton("إيقاف المشاركة", 0xff6b2638.toInt()) {
             stopService(Intent(this@MainActivity, ScreenCaptureService::class.java))
