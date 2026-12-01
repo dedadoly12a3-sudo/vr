@@ -100,8 +100,8 @@ class HandTrackingEngine(context: Context) : AutoCloseable {
         input.rewind()
         OnnxTensor.createTensor(env, input, shape).use { tensor ->
             session.run(mapOf(session.inputNames.first() to tensor)).use { result ->
-                val outputs = (0 until result.size()).mapNotNull { index ->
-                    result[index]?.value?.value?.let(::flatten)
+                val outputs = (0 until result.size()).map { index ->
+                    flatten(result[index].value)
                 }
                 validate(outputs)
             }
@@ -171,7 +171,7 @@ class HandTrackingEngine(context: Context) : AutoCloseable {
         direct.rewind()
         OnnxTensor.createTensor(env, direct, shape).use { tensor ->
             session.run(mapOf(inputName to tensor)).use { result ->
-                return (0 until result.size()).mapNotNull { index -> result[index]?.value?.value }
+                return (0 until result.size()).map { index -> result[index].value }
             }
         }
     }
