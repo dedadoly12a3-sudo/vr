@@ -57,10 +57,10 @@ class MainActivity : ComponentActivity() {
         renderer = ArRenderer(this)
         glView = android.opengl.GLSurfaceView(this).apply {
             setEGLContextClientVersion(2)
+            setEGLConfigChooser(8, 8, 8, 8, 16, 0)
+            preserveEGLContextOnPause = true
             setRenderer(renderer)
             renderMode = android.opengl.GLSurfaceView.RENDERMODE_CONTINUOUSLY
-            preserveEGLContextOnPause = true
-            setEGLConfigChooser(8, 8, 8, 8, 16, 0)
             setOnTouchListener { _, event -> handleArTouch(event) }
         }
         previewView = PreviewView(this).apply {
