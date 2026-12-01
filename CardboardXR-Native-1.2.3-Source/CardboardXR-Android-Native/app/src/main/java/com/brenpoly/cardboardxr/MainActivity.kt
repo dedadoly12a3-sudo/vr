@@ -263,7 +263,7 @@ class MainActivity : ComponentActivity() {
         homePanel = ScrollView(this).apply {
             isFillViewport = true
             setBackgroundColor(0xff07111f.toInt())
-            addView(content, ScrollView.LayoutParams(-1, -2))
+            addView(content, ViewGroup.LayoutParams(-1, -2))
         }
         root.addView(homePanel, FrameLayout.LayoutParams(-1, -1))
         setContentView(root)
